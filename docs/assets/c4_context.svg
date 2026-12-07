@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 500" width="980" height="500" role="img" aria-label="System Context diagram for the Micro-UAV Autonomy Software">
+<title>System Context — Micro-UAV Autonomy Software</title>
+<rect width="980" height="500" fill="#ffffff"/>
+<text x="490.0" y="26.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.8" font-weight="700" fill="#0f172a">System Context — Micro-UAV Autonomy Software</text>
+<text x="490.0" y="44.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="500" fill="#64748b">External actors, hardware peripherals, and communication protocols across the STM32H753 system boundary</text>
+<rect x="320.0" y="64.0" width="340.0" height="74.0" rx="8" fill="#08427b" stroke="#052e56" stroke-width="1.35"/>
+<text x="490.0" y="88.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.4" font-weight="650" fill="#ffffff">Human Operator &amp; Ground Station</text>
+<text x="490.0" y="105.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="450" fill="#dbeafe">[Person / External System]</text>
+<text x="490.0" y="121.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="450" fill="#dbeafe">Uploads preloaded route · monitors health · triggers abort</text>
+<rect x="290.0" y="206.0" width="400.0" height="108.0" rx="10" fill="#1168bd" stroke="#0b4884" stroke-width="1.35"/>
+<text x="490.0" y="238.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.2" font-weight="650" fill="#ffffff">Micro-UAV Autonomy Software</text>
+<text x="490.0" y="255.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="450" fill="#e0f2fe">[Software System · Single STM32H753 · Pixhawk 6X]</text>
+<text x="490.0" y="273.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="450" fill="#e0f2fe">Zero-heap C++17 · Static FreeRTOS · Zero ROS/DDS</text>
+<text x="490.0" y="290.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="450" fill="#e0f2fe">State estimation · Local avoidance · Tracking · Safety gate</text>
+<rect x="22.0" y="206.0" width="206.0" height="108.0" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.35"/>
+<text x="125.0" y="240.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="650" fill="#0f172a">Onboard Sensors &amp; Camera</text>
+<text x="125.0" y="256.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="450" fill="#475569">[Hardware Subsystem]</text>
+<text x="125.0" y="271.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="450" fill="#475569">IMU · Flow · Baro · Mag</text>
+<text x="125.0" y="287.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="450" fill="#475569">Down/Obstacle ToFs · SPI Cam</text>
+<rect x="752.0" y="206.0" width="206.0" height="108.0" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.35"/>
+<text x="855.0" y="240.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="650" fill="#0f172a">4× ESCs &amp; Safety Switch</text>
+<text x="855.0" y="256.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.9" font-weight="450" fill="#475569">[Hardware Subsystem]</text>
+<text x="855.0" y="271.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.9" font-weight="450" fill="#475569">Quad-X propulsion actuators</text>
+<text x="855.0" y="287.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.9" font-weight="450" fill="#475569">Safety switch &amp; motor-inhibit pin</text>
+<rect x="310.0" y="388.0" width="360.0" height="76.0" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.35"/>
+<text x="490.0" y="414.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="650" fill="#0f172a">microSD Non-Volatile Storage</text>
+<text x="490.0" y="430.1" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="450" fill="#475569">[External Hardware Storage]</text>
+<text x="490.0" y="445.9" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="450" fill="#475569">UAVLOG02 binary replay logs &amp; JPEG inspection photos</text>
+<path d="M 490.0 144.8 L 490.0 199.2" fill="none" stroke="#1e40af" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="490.0,138.0 494.2,147.0 485.8,147.0" fill="#1e40af"/>
+<polygon points="490.0,206.0 485.8,197.0 494.2,197.0" fill="#1e40af"/>
+<rect x="351.3" y="161.6" width="277.5" height="20.7" rx="10.4" fill="#eff6ff" stroke="#2563eb" stroke-width="1.15"/>
+<text x="490.0" y="175.3" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="650" fill="#1e3a8a">MAVLink 2 (UART/USB DMA · Signed Cmds &amp; Abort)</text>
+<path d="M 228.0 260.0 L 283.2 260.0" fill="none" stroke="#334155" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="290.0,260.0 281.0,264.2 281.0,255.8" fill="#334155"/>
+<text x="259.0" y="246.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#334155">SPI / I2C</text>
+<text x="259.0" y="276.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="550" fill="#475569">DMA IRQs</text>
+<path d="M 690.0 260.0 L 745.2 260.0" fill="none" stroke="#15803d" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="752.0,260.0 743.0,264.2 743.0,255.8" fill="#15803d"/>
+<text x="721.0" y="246.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="700" fill="#14532d">DShot/PWM</text>
+<text x="721.0" y="276.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="600" fill="#15803d">400 Hz</text>
+<path d="M 490.0 314.0 L 490.0 381.2" fill="none" stroke="#b45309" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="490.0,388.0 485.8,379.0 494.2,379.0" fill="#b45309"/>
+<rect x="357.0" y="340.6" width="266.1" height="20.7" rx="10.4" fill="#fffbeb" stroke="#d97706" stroke-width="1.15"/>
+<text x="490.0" y="354.3" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="650" fill="#92400e">SDMMC1 4-bit IDMA (Non-blocking logs &amp; JPEG)</text>
+</svg>

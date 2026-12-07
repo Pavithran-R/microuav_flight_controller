@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 670" width="980" height="670" role="img" aria-label="Layered Micro-UAV software and hardware architecture stack">
+<title>Layered Micro-UAV software and hardware architecture stack</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3b6e9c"/></marker></defs>
+<rect width="980" height="670" fill="#ffffff"/>
+<text x="18.0" y="48.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.0" font-weight="650" fill="#334155">Operator / Link</text>
+<text x="18.0" y="182.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.0" font-weight="650" fill="#334155">Autonomy Application</text>
+<text x="18.0" y="326.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.0" font-weight="650" fill="#334155">Software Infrastructure</text>
+<text x="18.0" y="468.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.0" font-weight="650" fill="#334155">Hardware Support (HSL)</text>
+<text x="18.0" y="606.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.0" font-weight="650" fill="#334155">Physical Hardware</text>
+<rect x="206.0" y="18.0" width="528.0" height="50.0" rx="6" fill="#fff1e6" stroke="#d99b6c" stroke-width="1.35"/>
+<text x="470.0" y="39.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="650" fill="#1e293b">Operator Ground Station ↔ External MAVLink 2 Link</text>
+<text x="470.0" y="55.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="450" fill="#475569">Preloaded route upload, live health inspection &amp; urgent abort (never internal bus)</text>
+<rect x="206" y="92" width="528" height="170" rx="8" fill="#f2f1ea" stroke="#b5b2a3" stroke-width="1.4"/>
+<text x="470.0" y="113.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#334155">Autonomy Application (core/modules/ · Portable C++17)</text>
+<rect x="224.0" y="124.0" width="236.0" height="56.0" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.35"/>
+<text x="342.0" y="140.7" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#1e293b">Decision &amp; Supervision</text>
+<text x="342.0" y="155.9" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="450" fill="#475569">Mission Manager · Local Avoidance</text>
+<text x="342.0" y="171.1" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="450" fill="#475569">Mission Supervisor</text>
+<rect x="480.0" y="124.0" width="236.0" height="56.0" rx="6" fill="#f8e4e6" stroke="#c9949a" stroke-width="1.35"/>
+<text x="598.0" y="140.7" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#1e293b">Guidance &amp; Control</text>
+<text x="598.0" y="155.9" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="450" fill="#475569">Trajectory Tracking</text>
+<text x="598.0" y="171.1" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="450" fill="#475569">Flight Stabilization &amp; Gate</text>
+<rect x="224.0" y="192.0" width="492.0" height="56.0" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.35"/>
+<text x="470.0" y="216.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="650" fill="#1e293b">Sensing &amp; State Awareness</text>
+<text x="470.0" y="231.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="450" fill="#475569">Sensor Processing · Delayed-Horizon State Estimation · Environmental Perception</text>
+<rect x="206.0" y="286.0" width="528.0" height="74.0" rx="6" fill="#eeeaf6" stroke="#a79ac2" stroke-width="1.35"/>
+<text x="470.0" y="311.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="650" fill="#1e293b">Software Infrastructure (core/ipc · messages · runtime · logging)</text>
+<text x="470.0" y="327.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="450" fill="#475569">Typed Contracts · StaticFifo · Seqlock · DoubleBuffer · UrgentAbortLatch</text>
+<text x="470.0" y="342.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="450" fill="#475569">7 Phased FreeRTOS Tasks · 6× FramedSpscByteRing Log Buffers</text>
+<rect x="206" y="384" width="528" height="156" rx="8" fill="#e6f2fa" stroke="#7ea6cc" stroke-width="1.4"/>
+<text x="470.0" y="405.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a5f">Hardware Support Layer (HSL)</text>
+<rect x="224.0" y="416.0" width="492.0" height="44.0" rx="6" fill="#ffffff" stroke="#7ea6cc" stroke-width="1.35"/>
+<text x="470.0" y="434.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="650" fill="#1e293b">Abstract HAL Ports (core/ports/)</text>
+<text x="470.0" y="450.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="450" fill="#475569">IClock · ISensorBus · IActuatorSink · IStorageSink</text>
+<rect x="224.0" y="474.0" width="236.0" height="52.0" rx="6" fill="#ecefe6" stroke="#9aa38f" stroke-width="1.35"/>
+<text x="342.0" y="496.3" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#1e293b">Desktop SITL Backend</text>
+<text x="342.0" y="511.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="450" fill="#475569">platform/desktop_sitl/ + sim/</text>
+<rect x="480.0" y="474.0" width="236.0" height="52.0" rx="6" fill="#ecefe6" stroke="#9aa38f" stroke-width="1.35"/>
+<text x="598.0" y="496.3" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="650" fill="#1e293b">STM32H753 Backend</text>
+<text x="598.0" y="511.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="450" fill="#475569">platform/stm32h7_freertos/ + drivers/</text>
+<rect x="206.0" y="574.0" width="254.0" height="66.0" rx="6" fill="#fff1e6" stroke="#d99b6c" stroke-width="1.35"/>
+<text x="333.0" y="595.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="650" fill="#1e293b">Desktop Linux Host</text>
+<text x="333.0" y="611.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="450" fill="#475569">6-DOF Warehouse Physics</text>
+<text x="333.0" y="626.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="450" fill="#475569">8 Synthetic Sensor Models</text>
+<rect x="480.0" y="574.0" width="254.0" height="66.0" rx="6" fill="#fff1e6" stroke="#d99b6c" stroke-width="1.35"/>
+<text x="607.0" y="595.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="650" fill="#1e293b">STM32H753 MCU</text>
+<text x="607.0" y="611.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="450" fill="#475569">Cortex-M7 · 1 MiB RAM · 2 MiB Flash</text>
+<text x="607.0" y="626.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.4" font-weight="450" fill="#475569">ITCM / DTCM / AXI / D2 / D3</text>
+<rect x="782.0" y="574.0" width="180.0" height="66.0" rx="6" fill="#fff1e6" stroke="#d99b6c" stroke-width="1.35"/>
+<text x="872.0" y="595.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="650" fill="#1e293b">Sensors, Motors &amp; SD</text>
+<text x="872.0" y="610.9" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="450" fill="#475569">IMU, Flow, ToFs, Baro, Mag</text>
+<text x="872.0" y="625.9" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="450" fill="#475569">4× ESCs, JPEG Cam, SD Card</text>
+<path d="M 470.0 74.8 L 470.0 85.2" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="470.0,68.0 474.2,77.0 465.8,77.0" fill="#3b6e9c"/>
+<polygon points="470.0,92.0 465.8,83.0 474.2,83.0" fill="#3b6e9c"/>
+<path d="M 470.0 262.0 L 470.0 286.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 470.0 360.0 L 470.0 384.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 342.0 460.0 L 342.0 474.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 598.0 460.0 L 598.0 474.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 342.0 526.0 L 342.0 574.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 598.0 526.0 L 598.0 574.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 830.0 567.2 L 830.0 500.0 L 722.8 500.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="830.0,574.0 825.8,565.0 834.2,565.0" fill="#3b6e9c"/>
+<polygon points="716.0,500.0 725.0,495.8 725.0,504.2" fill="#3b6e9c"/>
+<path d="M 740.8 607.0 L 775.2 607.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="734.0,607.0 743.0,602.8 743.0,611.2" fill="#3b6e9c"/>
+<polygon points="782.0,607.0 773.0,611.2 773.0,602.8" fill="#3b6e9c"/>
+<text x="842.0" y="524.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="650" fill="#334155">SPI / I2C / DMA</text>
+<text x="842.0" y="540.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#475569">DShot / SDMMC1</text>
+</svg>

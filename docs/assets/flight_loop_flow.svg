@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 780" width="980" height="780" role="img" aria-label="End-to-end closed control loop from hardware drivers through flight stabilization to propulsion">
+<title>Micro-UAV Flight Software — End-to-End Closed Control Loop</title>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3b6e9c"/></marker><marker id="arr-ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#15803d"/></marker><marker id="arr-seq" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#7c3aed"/></marker><marker id="arr-warn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#c2410c"/></marker><marker id="arr-log" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#b45309"/></marker></defs>
+<rect width="980" height="780" fill="#ffffff"/>
+<rect x="14" y="12" width="952" height="756" rx="10" fill="#f8f8f4" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="490.0" y="35.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="700" fill="#1e293b">Micro-UAV Flight Software — End-to-End Closed Control Loop</text>
+<rect x="38" y="52" width="250" height="296" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="163.0" y="72.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#1e293b">Hardware Drivers (SPI / I2C / UART DMA)</text>
+<rect x="48.0" y="84.0" width="230.0" height="54.0" rx="6" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<text x="163.0" y="107.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="650" fill="#7f1d1d">IMU 800 Hz → Fast Task</text>
+<text x="163.0" y="122.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="450" fill="#475569">SPI + DMA · drivers/imu_spi_dma</text>
+<rect x="48.0" y="150.0" width="230.0" height="54.0" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.35"/>
+<text x="163.0" y="173.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="650" fill="#0c4a6e">Flow / Down ToF → Sensor Task</text>
+<text x="163.0" y="188.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="450" fill="#475569">50–100 Hz · optical_flow &amp; tof</text>
+<rect x="48.0" y="216.0" width="230.0" height="54.0" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.35"/>
+<text x="163.0" y="239.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="650" fill="#0c4a6e">Baro / Mag 25 Hz → Sensor Task</text>
+<text x="163.0" y="254.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="450" fill="#475569">I2C · drivers/baro_mag</text>
+<rect x="48.0" y="282.0" width="230.0" height="54.0" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.35"/>
+<text x="163.0" y="305.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="650" fill="#0c4a6e">Obstacle ToFs 50 Hz → Sensor Task</text>
+<text x="163.0" y="319.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="450" fill="#475569">4×4 &amp; Directional · tof_ranging</text>
+<rect x="38" y="432" width="250" height="164" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="163.0" y="452.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.8" font-weight="700" fill="#1e293b">Isolated Side Path (Non-Blocking)</text>
+<rect x="48.0" y="464.0" width="230.0" height="54.0" rx="6" fill="#fef3c7" stroke="#b45309" stroke-width="1.35"/>
+<text x="163.0" y="487.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="650" fill="#78350f">Telemetry (100 Hz) + RX IRQ</text>
+<text x="163.0" y="502.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="450" fill="#475569">MAVLink 2 health + Abort (4.45 ms)</text>
+<rect x="48.0" y="530.0" width="230.0" height="54.0" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="1.35"/>
+<text x="163.0" y="553.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="650" fill="#14532d">Storage &amp; Payload (50 Hz)</text>
+<text x="163.0" y="568.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="450" fill="#475569">6× SPSC rings → SDMMC1 + SPI JPEG</text>
+<rect x="426.0" y="52.0" width="434.0" height="52.0" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.35"/>
+<text x="643.0" y="74.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.4" font-weight="650" fill="#0c4a6e">1. Sensor Processing &amp; Conditioning (Fast / Sensor)</text>
+<text x="643.0" y="89.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="450" fill="#475569">Calibration, filtering, NaN/range &amp; gap checks</text>
+<rect x="426.0" y="132.0" width="434.0" height="56.0" rx="6" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<text x="643.0" y="156.3" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="650" fill="#7f1d1d">2. State Estimation (Fast · 400 Hz)</text>
+<text x="643.0" y="171.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="450" fill="#475569">Delayed-horizon 17-state ESKF + output predictor + pallet height</text>
+<rect x="426" y="216" width="434" height="162" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.35"/>
+<text x="643.0" y="235.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="700" fill="#1e293b">3. Supervision, Perception &amp; Local Decision Making</text>
+<rect x="440.0" y="246.0" width="186.0" height="46.0" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.35"/>
+<text x="533.0" y="265.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="650" fill="#1e293b">Mission Manager (10 Hz)</text>
+<text x="533.0" y="279.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="450" fill="#475569">Preloaded 16 waypoints</text>
+<rect x="660.0" y="246.0" width="186.0" height="46.0" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.35"/>
+<text x="753.0" y="265.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="650" fill="#4c1d95">Mission Supervisor (50 Hz)</text>
+<text x="753.0" y="279.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="450" fill="#475569">9-state FSM &amp; mode_epoch</text>
+<rect x="440.0" y="320.0" width="186.0" height="46.0" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.35"/>
+<text x="533.0" y="339.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="650" fill="#134e4a">Perception (25 Hz)</text>
+<text x="533.0" y="353.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="450" fill="#475569">18-sector clearance ring</text>
+<rect x="660.0" y="320.0" width="186.0" height="46.0" rx="6" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.35"/>
+<text x="753.0" y="339.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="650" fill="#134e4a">Local Avoidance (25 Hz)</text>
+<text x="753.0" y="353.8" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="450" fill="#475569">9 swept-width detours</text>
+<path d="M 626.0 276.0 L 643.0 276.0 L 643.0 334.0 L 653.2 334.0" fill="none" stroke="#15803d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="660.0,334.0 651.0,338.2 651.0,329.8" fill="#15803d"/>
+<path d="M 626.0 350.0 L 653.2 350.0" fill="none" stroke="#334155" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="660.0,350.0 651.0,354.2 651.0,345.8" fill="#334155"/>
+<path d="M 753.0 320.0 L 753.0 298.8" fill="none" stroke="#15803d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="753.0,292.0 757.2,301.0 748.8,301.0" fill="#15803d"/>
+<rect x="426.0" y="412.0" width="434.0" height="52.0" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.35"/>
+<text x="643.0" y="434.3" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="650" fill="#4c1d95">4. Trajectory Tracking (Guidance · 50 Hz)</text>
+<text x="643.0" y="449.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="450" fill="#475569">Cascaded position → velocity loop with saturation anti-windup</text>
+<rect x="426.0" y="502.0" width="434.0" height="58.0" rx="6" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<text x="643.0" y="527.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="650" fill="#7f1d1d">5. Flight Stabilization &amp; Final Safety Gate (Fast · 400 Hz)</text>
+<text x="643.0" y="542.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="450" fill="#475569">Check AbortLatch + ModeDirective + live reset epoch → rate loop → Quad-X</text>
+<rect x="38.0" y="636.0" width="822.0" height="42.0" rx="6" fill="#ddeaf7" stroke="#7ea6cc" stroke-width="1.35"/>
+<text x="449.0" y="661.1" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="650" fill="#1e293b">Hardware Abstraction Layer (HAL) — core/ports/ (IActuatorSink · ISensorBus · IClock · IStorageSink)</text>
+<rect x="38.0" y="704.0" width="250.0" height="50.0" rx="6" fill="#ecefe6" stroke="#9aa38f" stroke-width="1.35"/>
+<text x="163.0" y="725.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.2" font-weight="650" fill="#1e293b">Physical Environment &amp; Motion</text>
+<text x="163.0" y="740.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="450" fill="#475569">New acceleration, flow &amp; ToF echoes</text>
+<rect x="426.0" y="704.0" width="434.0" height="50.0" rx="6" fill="#ecefe6" stroke="#9aa38f" stroke-width="1.35"/>
+<text x="643.0" y="725.3" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="650" fill="#1e293b">4-Rotor Propulsion Output (ESCs &amp; Motors)</text>
+<text x="643.0" y="740.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="450" fill="#475569">DShot / PWM 400 Hz (or Desktop 6-DOF Physics in SITL)</text>
+<path d="M 278.0 111.0 L 304.0 111.0 L 304.0 74.0 L 419.2 74.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="426.0,74.0 417.0,78.2 417.0,69.8" fill="#3b6e9c"/>
+<path d="M 278.0 177.0 L 304.0 177.0 L 304.0 111.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 278.0 243.0 L 304.0 243.0 L 304.0 177.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 278.0 309.0 L 304.0 309.0 L 304.0 243.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="364.0" y="65.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="650" fill="#334155">DMA / FIFOs</text>
+<path d="M 426.0 92.0 L 322.0 92.0 L 322.0 343.0 L 433.2 343.0" fill="none" stroke="#7c3aed" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="440.0,343.0 431.0,347.2 431.0,338.8" fill="#7c3aed"/>
+<text x="316.0" y="366.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="650" fill="#6d28d9">RangeObservation</text>
+<text x="316.0" y="381.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="500" fill="#6d28d9">(Seqlock · 50 Hz)</text>
+<path d="M 643.0 104.0 L 643.0 125.2" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="643.0,132.0 638.8,123.0 647.2,123.0" fill="#3b6e9c"/>
+<text x="653.0" y="122.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">ImuIncrement &amp; AidingSample</text>
+<path d="M 643.0 188.0 L 643.0 209.2" fill="none" stroke="#7c3aed" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="643.0,216.0 638.8,207.0 647.2,207.0" fill="#7c3aed"/>
+<text x="653.0" y="206.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#6d28d9">VehicleState (Seqlock)</text>
+<path d="M 643.0 378.0 L 643.0 405.2" fill="none" stroke="#15803d" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="643.0,412.0 638.8,403.0 647.2,403.0" fill="#15803d"/>
+<text x="653.0" y="399.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#15803d">LocalReference + ModeDirective</text>
+<path d="M 598.0 464.0 L 598.0 495.2" fill="none" stroke="#15803d" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="598.0,502.0 593.8,493.0 602.2,493.0" fill="#15803d"/>
+<text x="588.0" y="487.0" text-anchor="end" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="650" fill="#15803d">GuidanceBundle (DoubleBuffer)</text>
+<path d="M 692.0 502.0 L 692.0 470.8" fill="none" stroke="#7c3aed" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3.5"/>
+<polygon points="692.0,464.0 696.2,473.0 687.8,473.0" fill="#7c3aed"/>
+<text x="702.0" y="487.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="650" fill="#6d28d9">ControlStatus (Seqlock)</text>
+<path d="M 846.0 269.0 L 878.0 269.0 L 878.0 531.0 L 866.8 531.0" fill="none" stroke="#15803d" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="860.0,531.0 869.0,526.8 869.0,535.2" fill="#15803d"/>
+<text x="886.0" y="396.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="650" fill="#15803d">ModeDirective</text>
+<text x="886.0" y="410.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.8" font-weight="550" fill="#15803d">(DoubleBuffer)</text>
+<text x="886.0" y="424.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#475569">Independent</text>
+<path d="M 643.0 560.0 L 643.0 629.2" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="643.0,636.0 638.8,627.0 647.2,627.0" fill="#3b6e9c"/>
+<text x="653.0" y="602.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">IActuatorSink (4× motor)</text>
+<path d="M 643.0 678.0 L 643.0 697.2" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="643.0,704.0 638.8,695.0 647.2,695.0" fill="#3b6e9c"/>
+<text x="653.0" y="695.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">DShot / PWM</text>
+<path d="M 426.0 168.0 L 402.0 168.0 L 402.0 478.0 L 284.8 478.0" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linecap="round"/>
+<path d="M 426.0 168.0 L 402.0 168.0 L 402.0 478.0 L 284.8 478.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3.5"/>
+<polygon points="278.0,478.0 287.0,473.8 287.0,482.2" fill="#3b6e9c"/>
+<text x="346.0" y="470.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#334155">State &amp; Health</text>
+<path d="M 278.0 506.0 L 344.0 506.0 L 344.0 530.0 L 419.2 530.0" fill="none" stroke="#ffffff" stroke-width="5.6" stroke-linecap="round"/>
+<path d="M 278.0 506.0 L 344.0 506.0 L 344.0 530.0 L 419.2 530.0" fill="none" stroke="#c2410c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3.5"/>
+<polygon points="426.0,530.0 417.0,534.2 417.0,525.8" fill="#c2410c"/>
+<text x="385.0" y="521.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="650" fill="#9a3412">AbortLatch</text>
+<path d="M 426.0 550.0 L 392.0 550.0 L 392.0 568.0 L 284.8 568.0" fill="none" stroke="#b45309" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5,3.5"/>
+<polygon points="278.0,568.0 287.0,563.8 287.0,572.2" fill="#b45309"/>
+<text x="348.0" y="583.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#92400e">6× SPSC Log Rings</text>
+<path d="M 163.0 584.0 L 163.0 629.2" fill="none" stroke="#b45309" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="163.0,636.0 158.8,627.0 167.2,627.0" fill="#b45309"/>
+<text x="172.0" y="616.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#92400e">IStorageSink</text>
+<path d="M 426.0 729.0 L 294.8 729.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="288.0,729.0 297.0,724.8 297.0,733.2" fill="#3b6e9c"/>
+<text x="357.0" y="720.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="600" fill="#334155">Thrust</text>
+<path d="M 38.0 729.0 L 24.0 729.0 L 24.0 198.0 L 31.2 198.0" fill="none" stroke="#3b6e9c" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="38.0,198.0 29.0,202.2 29.0,193.8" fill="#3b6e9c"/>
+</svg>

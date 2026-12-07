@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 570" width="1060" height="570" role="img" aria-label="Typed message hierarchy and shared reference headers">
+<title>Typed Message Hierarchy and Shared Reference Headers</title>
+<rect width="1060" height="570" fill="#ffffff"/>
+<text x="530.0" y="26.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.8" font-weight="700" fill="#0f172a">Typed Message Hierarchy and Shared Reference Headers</text>
+<text x="530.0" y="43.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#64748b">Fixed-size trivially copyable C++17 structs with dual timestamps, shrinking expiry, and live epoch tags</text>
+<rect x="48.0" y="62.0" width="344.0" height="154.0" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.35"/>
+<path d="M 55.0 62.0 H 385.0 Q 392.0 62.0 392.0 69.0 V 106.0 H 48.0 V 69.0 Q 48.0 62.0 55.0 62.0 Z" fill="#08427b"/>
+<text x="220.0" y="78.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#dbeafe">«shared header · 32 B»</text>
+<text x="220.0" y="96.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="700" fill="#ffffff">MessageHeader</text>
+<text x="60.0" y="124.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ sample_time_us  : uint64  // sensor capture</text>
+<text x="60.0" y="141.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ publish_time_us : uint64  // producer commit</text>
+<text x="60.0" y="159.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ sequence        : uint32  // monotonic count</text>
+<text x="60.0" y="176.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ validity_flags  : uint32  // kValid / faults</text>
+<text x="60.0" y="194.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ frame_id        : FrameId // LocalNed/BodyFrd</text>
+<rect x="566.0" y="62.0" width="396.0" height="154.0" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.35"/>
+<path d="M 573.0 62.0 H 955.0 Q 962.0 62.0 962.0 69.0 V 106.0 H 566.0 V 69.0 Q 566.0 62.0 573.0 62.0 Z" fill="#1168bd"/>
+<text x="764.0" y="78.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#dbeafe">«reference header · 56 B»</text>
+<text x="764.0" y="96.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="700" fill="#ffffff">ReferenceHeader</text>
+<text x="578.0" y="124.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ header            : MessageHeader</text>
+<text x="578.0" y="141.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ valid_until_us    : uint64  // min expiry</text>
+<text x="578.0" y="159.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ reference_id      : uint32  // setpoint ID</text>
+<text x="578.0" y="176.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ mode_epoch        : uint32  // Supervisor</text>
+<text x="578.0" y="194.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ state_reset_epoch : uint32  // Estimator</text>
+<path d="M 554.0 139.0 L 398.8 139.0" fill="none" stroke="#08427b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="392.0,139.0 401.0,134.8 401.0,143.2" fill="#08427b"/>
+<polygon points="566.0,139.0 560.0,133.8 554.0,139.0 560.0,144.2" fill="#08427b" stroke="#08427b" stroke-width="1.0"/>
+<rect x="440.4" y="110.8" width="71.1" height="20.3" rx="10.2" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.15"/>
+<text x="476.0" y="124.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.5" font-weight="650" fill="#334155">embeds (1)</text>
+<rect x="24.0" y="298.0" width="240.0" height="208.0" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.35"/>
+<path d="M 31.0 298.0 H 257.0 Q 264.0 298.0 264.0 305.0 V 342.0 H 24.0 V 305.0 Q 24.0 298.0 31.0 298.0 Z" fill="#1e3a5f"/>
+<text x="144.0" y="314.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#dbeafe">«message · 128 B»</text>
+<text x="144.0" y="332.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="700" fill="#ffffff">VehicleState</text>
+<text x="36.0" y="360.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ header : MessageHeader</text>
+<text x="36.0" y="377.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ position_ned[3] : float</text>
+<text x="36.0" y="395.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ velocity_ned[3] : float</text>
+<text x="36.0" y="412.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ att_quat[4] : float</text>
+<text x="36.0" y="430.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ h_terrain_m : float</text>
+<text x="36.0" y="447.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ capabilities : uint32</text>
+<text x="36.0" y="465.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ state_reset_epoch : uint32</text>
+<line x1="24.0" y1="482.0" x2="264.0" y2="482.0" stroke="#cbd5e1" stroke-width="1.0"/>
+<path d="M 24.0 482.0 H 264.0 V 499.0 Q 264.0 506.0 257.0 506.0 H 31.0 Q 24.0 506.0 24.0 499.0 Z" fill="#f1f5f9"/>
+<text x="144.0" y="497.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="650" fill="#334155">SeqlockSnapshot · Fast 400 Hz</text>
+<rect x="282.0" y="298.0" width="240.0" height="208.0" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.35"/>
+<path d="M 289.0 298.0 H 515.0 Q 522.0 298.0 522.0 305.0 V 342.0 H 282.0 V 305.0 Q 282.0 298.0 289.0 298.0 Z" fill="#1e3a5f"/>
+<text x="402.0" y="314.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#dbeafe">«authority · 56 B»</text>
+<text x="402.0" y="332.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="700" fill="#ffffff">ModeDirective</text>
+<text x="294.0" y="360.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ header : MessageHeader</text>
+<text x="294.0" y="377.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ mode : FlightMode</text>
+<text x="294.0" y="395.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ mode_epoch : uint32</text>
+<text x="294.0" y="412.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ capabilities : uint32</text>
+<text x="294.0" y="430.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ armed_permitted : uint8</text>
+<text x="294.0" y="447.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ mission_permitted : uint8</text>
+<text x="294.0" y="465.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ fault_code : uint8</text>
+<line x1="282.0" y1="482.0" x2="522.0" y2="482.0" stroke="#cbd5e1" stroke-width="1.0"/>
+<path d="M 282.0 482.0 H 522.0 V 499.0 Q 522.0 506.0 515.0 506.0 H 289.0 Q 282.0 506.0 282.0 499.0 Z" fill="#f1f5f9"/>
+<text x="402.0" y="497.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="650" fill="#334155">Seqlock + DoubleBuf · 50 Hz</text>
+<rect x="544.0" y="298.0" width="238.0" height="208.0" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.35"/>
+<path d="M 551.0 298.0 H 775.0 Q 782.0 298.0 782.0 305.0 V 342.0 H 544.0 V 305.0 Q 544.0 298.0 551.0 298.0 Z" fill="#2d6a4f"/>
+<text x="663.0" y="314.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#dbeafe">«reference · 104 B»</text>
+<text x="663.0" y="332.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="700" fill="#ffffff">LocalReference</text>
+<text x="556.0" y="360.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ ref : ReferenceHeader</text>
+<text x="556.0" y="377.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ pos_ned_m[3] : float</text>
+<text x="556.0" y="395.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ vel_ned_mps[3] : float</text>
+<text x="556.0" y="412.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ yaw_rad : float</text>
+<text x="556.0" y="430.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ status : AvoidanceStatus</text>
+<text x="556.0" y="447.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ selected_candidate : uint8</text>
+<line x1="544.0" y1="482.0" x2="782.0" y2="482.0" stroke="#cbd5e1" stroke-width="1.0"/>
+<path d="M 544.0 482.0 H 782.0 V 499.0 Q 782.0 506.0 775.0 506.0 H 551.0 Q 544.0 506.0 544.0 499.0 Z" fill="#f1f5f9"/>
+<text x="663.0" y="497.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="650" fill="#334155">DoubleBuffer · Avoidance 25 Hz</text>
+<rect x="800.0" y="298.0" width="236.0" height="208.0" rx="7" fill="#ffffff" stroke="#94a3b8" stroke-width="1.35"/>
+<path d="M 807.0 298.0 H 1029.0 Q 1036.0 298.0 1036.0 305.0 V 342.0 H 800.0 V 305.0 Q 800.0 298.0 807.0 298.0 Z" fill="#2d6a4f"/>
+<text x="918.0" y="314.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="500" fill="#dbeafe">«setpoint · 88 B»</text>
+<text x="918.0" y="332.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.0" font-weight="700" fill="#ffffff">GuidanceBundle</text>
+<text x="812.0" y="360.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ ref : ReferenceHeader</text>
+<text x="812.0" y="377.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ att_sp[4] : float</text>
+<text x="812.0" y="395.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ thrust_norm : float</text>
+<text x="812.0" y="412.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ yaw_rate_ff_rps : float</text>
+<text x="812.0" y="430.0" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ mode : FlightMode</text>
+<text x="812.0" y="447.5" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.1" font-weight="500" fill="#1e293b">+ armed_permitted : uint8</text>
+<line x1="800.0" y1="482.0" x2="1036.0" y2="482.0" stroke="#cbd5e1" stroke-width="1.0"/>
+<path d="M 800.0 482.0 H 1036.0 V 499.0 Q 1036.0 506.0 1029.0 506.0 H 807.0 Q 800.0 506.0 800.0 499.0 Z" fill="#f1f5f9"/>
+<text x="918.0" y="497.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.6" font-weight="650" fill="#334155">DoubleBuffer · Tracking 50 Hz</text>
+<polygon points="144.0,298.0 138.8,292.0 144.0,286.0 149.2,292.0" fill="#08427b" stroke="#08427b" stroke-width="1.0"/>
+<polygon points="402.0,298.0 396.8,292.0 402.0,286.0 407.2,292.0" fill="#08427b" stroke="#08427b" stroke-width="1.0"/>
+<path d="M 144.0 286.0 L 144.0 258.0 L 402.0 258.0 L 402.0 286.0" fill="none" stroke="#08427b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 220.0 258.0 L 220.0 222.8" fill="none" stroke="#08427b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="220.0,216.0 224.2,225.0 215.8,225.0" fill="#08427b"/>
+<circle cx="220" cy="258" r="3.0" fill="#08427b"/>
+<rect x="210.1" y="248.0" width="123.9" height="20.1" rx="10.0" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.15"/>
+<text x="272.0" y="261.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="650" fill="#334155">embeds MessageHeader</text>
+<polygon points="663.0,298.0 657.8,292.0 663.0,286.0 668.2,292.0" fill="#1168bd" stroke="#1168bd" stroke-width="1.0"/>
+<polygon points="918.0,298.0 912.8,292.0 918.0,286.0 923.2,292.0" fill="#1168bd" stroke="#1168bd" stroke-width="1.0"/>
+<path d="M 663.0 286.0 L 663.0 258.0 L 918.0 258.0 L 918.0 286.0" fill="none" stroke="#1168bd" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 764.0 258.0 L 764.0 222.8" fill="none" stroke="#1168bd" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="764.0,216.0 768.2,225.0 759.8,225.0" fill="#1168bd"/>
+<circle cx="764" cy="258" r="3.0" fill="#1168bd"/>
+<rect x="722.7" y="248.0" width="134.7" height="20.1" rx="10.0" fill="#f8fafc" stroke="#6aa0d6" stroke-width="1.15"/>
+<text x="790.0" y="261.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="650" fill="#08427b">embeds ReferenceHeader</text>
+<rect x="24" y="524" width="1012" height="30" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.15"/>
+<text x="530.0" y="543.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="600" fill="#334155">Compile-time guarantees: std::is_trivially_copyable_v&lt;T&gt; · static_assert byte ceilings · zero pointers · zero dynamic allocation · NominalReference (104 B) also embeds ReferenceHeader</text>
+</svg>

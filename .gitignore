@@ -1,0 +1,15 @@
+# Build directories
+build/
+build-*/
+CMakeFiles/
+CMakeCache.txt
+
+# Generated runtime logs, plots & reports
+results/*
+!results/.gitkeep
+
+# Python & IDE artifacts
+**/__pycache__/
+*.pyc
+.vscode/
+.idea/

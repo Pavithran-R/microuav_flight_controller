@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 580" width="1140" height="580" role="img" aria-label="Step-by-step read and write protocols of DoubleBufferSnapshot, SeqlockSnapshot, and UrgentAbortLatch">
+<title>Lock-Free IPC Mechanics — Step-by-Step Read/Write Protocols</title>
+<rect width="1140" height="580" fill="#ffffff"/>
+<text x="570.0" y="26.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15.0" font-weight="700" fill="#0f172a">Lock-Free IPC Mechanics — Step-by-Step Read/Write Protocols</text>
+<text x="570.0" y="44.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="500" fill="#64748b">Zero mutexes · Every channel has 1 writer · Chosen by whether the writer is slower, faster, or an emergency interrupt</text>
+<rect x="18" y="60" width="354" height="502" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.35"/>
+<path d="M 28 60 H 362 Q 372 60 372 70 V 108 H 18 V 70 Q 18 60 28 60 Z" fill="#08427b"/>
+<text x="195.0" y="82.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#ffffff">1. Dual-Slot Switch</text>
+<text x="195.0" y="99.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="500" fill="#dbeafe">DoubleBufferSnapshot · Slow → Fast</text>
+<rect x="393" y="60" width="354" height="502" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.35"/>
+<path d="M 403 60 H 737 Q 747 60 747 70 V 108 H 393 V 70 Q 393 60 403 60 Z" fill="#08427b"/>
+<text x="570.0" y="82.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#ffffff">2. Version-Stamped Snapshot</text>
+<text x="570.0" y="99.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="500" fill="#dbeafe">SeqlockSnapshot · Fast → Slow</text>
+<rect x="768" y="60" width="354" height="502" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.35"/>
+<path d="M 778 60 H 1112 Q 1122 60 1122 70 V 108 H 768 V 70 Q 768 60 778 60 Z" fill="#08427b"/>
+<text x="945.0" y="82.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.6" font-weight="700" fill="#ffffff">3. One-Way Safety Latch</text>
+<text x="945.0" y="99.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.0" font-weight="500" fill="#dbeafe">UrgentAbortLatch · Abort IRQ → Fast</text>
+<text x="195.0" y="128.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.9" font-weight="600" fill="#475569">Why: Slow writer may be interrupted mid-write by Fast</text>
+<rect x="40.0" y="148.0" width="314.0" height="58.0" rx="7.0" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.35"/>
+<text x="197.0" y="176.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#4c1d95">Guidance (50 Hz) writes into inactive Slot 1</text>
+<text x="197.0" y="191.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="480" fill="#4c1d95">Active Slot 0 stays untouched while updating</text>
+<rect x="52.0" y="139.5" width="52.0" height="17.0" rx="8.5" fill="#6d28d9"/>
+<text x="78.0" y="151.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#ffffff">STEP 1</text>
+<path d="M 276.0 206.0 L 276.0 224.2" fill="none" stroke="#6d28d9" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="276.0,230.0 272.0,221.5 280.0,221.5" fill="#6d28d9"/>
+<rect x="46.0" y="230.0" width="142.0" height="54.0" rx="7.0" fill="#dcfce7" stroke="#15803d" stroke-width="1.35"/>
+<text x="117.0" y="253.1" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#14532d">Slot 0 · ACTIVE</text>
+<text x="117.0" y="268.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="480" fill="#14532d">Safe copy for Fast</text>
+<rect x="204.0" y="230.0" width="150.0" height="54.0" rx="7.0" fill="#fef3c7" stroke="#b45309" stroke-width="1.35"/>
+<text x="279.0" y="253.1" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#78350f">Slot 1 · INACTIVE</text>
+<text x="279.0" y="268.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="480" fill="#78350f">Guidance writing here</text>
+<path d="M 279.0 284.0 L 279.0 308.2" fill="none" stroke="#b45309" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="279.0,314.0 275.0,305.5 283.0,305.5" fill="#b45309"/>
+<rect x="46.0" y="314.0" width="308.0" height="56.0" rx="7.0" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.35"/>
+<text x="200.0" y="341.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#0c4a6e">Flip one atomic index: active_ = 1</text>
+<text x="200.0" y="356.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="480" fill="#0c4a6e">Single release-store switches active slot atomically</text>
+<rect x="58.0" y="305.5" width="52.0" height="17.0" rx="8.5" fill="#0369a1"/>
+<text x="84.0" y="317.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#ffffff">STEP 2</text>
+<path d="M 46.0 257.0 L 29.0 257.0 L 29.0 432.0 L 34.2 432.0" fill="none" stroke="#15803d" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="40.0,432.0 31.5,436.0 31.5,428.0" fill="#15803d"/>
+<path d="M 279.0 370.0 L 279.0 398.2" fill="none" stroke="#0369a1" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="279.0,404.0 275.0,395.5 283.0,395.5" fill="#0369a1"/>
+<rect x="40.0" y="404.0" width="314.0" height="62.0" rx="7.0" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<text x="197.0" y="434.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#7f1d1d">Fast (400 Hz) copies the active slot cleanly</text>
+<text x="197.0" y="449.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="480" fill="#7f1d1d">Copies in &lt; 1 ms — before Guidance runs again (20 ms)</text>
+<rect x="52.0" y="395.5" width="52.0" height="17.0" rx="8.5" fill="#b91c1c"/>
+<text x="78.0" y="407.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#ffffff">STEP 3</text>
+<rect x="34.0" y="484.0" width="322.0" height="62.0" rx="7.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.35"/>
+<text x="195.0" y="503.9" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="700" fill="#0f172a">Result: Never torn, zero waiting</text>
+<text x="195.0" y="518.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="480" fill="#475569">Even if Fast interrupts Step 1, Slot 0 is untouched.</text>
+<text x="195.0" y="532.9" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="480" fill="#475569">Tech: slots_[2] + atomic active_ (single-core safe).</text>
+<text x="570.0" y="128.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.9" font-weight="600" fill="#475569">Why: 400 Hz Fast must publish state without ever waiting</text>
+<rect x="413.0" y="148.0" width="314.0" height="58.0" rx="7.0" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<text x="570.0" y="176.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#7f1d1d">Fast (400 Hz) bumps counter to ODD</text>
+<text x="570.0" y="191.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="480" fill="#7f1d1d">Signals &quot;editing now&quot; without disabling interrupts</text>
+<rect x="425.0" y="139.5" width="52.0" height="17.0" rx="8.5" fill="#b91c1c"/>
+<text x="451.0" y="151.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#ffffff">STEP 1</text>
+<path d="M 487.0 206.0 L 487.0 224.2" fill="none" stroke="#b91c1c" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="487.0,230.0 483.0,221.5 491.0,221.5" fill="#b91c1c"/>
+<path d="M 643.0 206.0 L 643.0 224.2" fill="none" stroke="#b91c1c" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="643.0,230.0 639.0,221.5 647.0,221.5" fill="#b91c1c"/>
+<rect x="413.0" y="230.0" width="140.0" height="54.0" rx="7.0" fill="#fef3c7" stroke="#b45309" stroke-width="1.35"/>
+<text x="483.0" y="253.1" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#78350f">Counter (seq_)</text>
+<text x="483.0" y="268.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="480" fill="#78350f">Odd=busy · Even=safe</text>
+<rect x="565.0" y="230.0" width="162.0" height="54.0" rx="7.0" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.35"/>
+<text x="646.0" y="253.1" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0c4a6e">Shared Payload (words_)</text>
+<text x="646.0" y="268.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="480" fill="#0c4a6e">32-bit atomic payload</text>
+<path d="M 570.0 284.0 L 570.0 308.2" fill="none" stroke="#b91c1c" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="570.0,314.0 566.0,305.5 574.0,305.5" fill="#b91c1c"/>
+<rect x="413.0" y="314.0" width="314.0" height="56.0" rx="7.0" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<text x="570.0" y="341.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#7f1d1d">Writes data, then bumps counter to EVEN</text>
+<text x="570.0" y="356.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="480" fill="#7f1d1d">Memory fences guarantee data lands before even stamp</text>
+<rect x="425.0" y="305.5" width="52.0" height="17.0" rx="8.5" fill="#b91c1c"/>
+<text x="451.0" y="317.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#ffffff">STEP 2</text>
+<path d="M 570.0 370.0 L 570.0 398.2" fill="none" stroke="#475569" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="570.0,404.0 566.0,395.5 574.0,395.5" fill="#475569"/>
+<rect x="413.0" y="404.0" width="314.0" height="62.0" rx="7.0" fill="#f1f5f9" stroke="#475569" stroke-width="1.35"/>
+<text x="570.0" y="434.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#1e293b">Slow readers check seq before &amp; after copy</text>
+<text x="570.0" y="449.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="480" fill="#1e293b">Same even number → valid · Changed → quick retry (≤ 16)</text>
+<rect x="425.0" y="395.5" width="52.0" height="17.0" rx="8.5" fill="#475569"/>
+<text x="451.0" y="407.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#ffffff">STEP 3</text>
+<rect x="409.0" y="484.0" width="322.0" height="62.0" rx="7.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.35"/>
+<text x="570.0" y="503.9" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="700" fill="#0f172a">Result: Fast writer never blocks or masks IRQs</text>
+<text x="570.0" y="518.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="480" fill="#475569">If all 16 retries fail: reuse fresh cache or mark invalid.</text>
+<text x="570.0" y="532.9" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="480" fill="#475569">Tech: atomic 32-bit words + acq_rel / release fences.</text>
+<text x="945.0" y="128.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.9" font-weight="600" fill="#475569">Why: Emergency abort must bypass slow queues &amp; SD stalls</text>
+<rect x="788.0" y="148.0" width="314.0" height="58.0" rx="7.0" fill="#fef3c7" stroke="#b45309" stroke-width="1.35"/>
+<text x="945.0" y="176.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#78350f">UART RX IRQ validates signed abort packet</text>
+<text x="945.0" y="191.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="480" fill="#78350f">Rejects unsigned frames · saves 64-bit timestamp first</text>
+<rect x="800.0" y="139.5" width="52.0" height="17.0" rx="8.5" fill="#b45309"/>
+<text x="826.0" y="151.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#ffffff">STEP 1</text>
+<path d="M 862.0 206.0 L 862.0 224.2" fill="none" stroke="#b45309" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="862.0,230.0 858.0,221.5 866.0,221.5" fill="#b45309"/>
+<rect x="788.0" y="230.0" width="140.0" height="54.0" rx="7.0" fill="#ffffff" stroke="#94a3b8" stroke-width="1.35"/>
+<text x="858.0" y="253.1" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1e293b">Abort Timestamp</text>
+<text x="858.0" y="268.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.3" font-weight="480" fill="#1e293b">2×32-bit M7 atomics</text>
+<path d="M 928.0 257.0 L 946.2 257.0" fill="none" stroke="#b91c1c" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="952.0,257.0 943.5,261.0 943.5,253.0" fill="#b91c1c"/>
+<rect x="952.0" y="230.0" width="150.0" height="54.0" rx="7.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.35"/>
+<text x="1027.0" y="253.1" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#7f1d1d">latched = TRUE</text>
+<text x="1027.0" y="268.1" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="480" fill="#7f1d1d">One-way safety flag</text>
+<path d="M 1027.0 284.0 L 1027.0 308.2" fill="none" stroke="#b91c1c" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1027.0,314.0 1023.0,305.5 1031.0,305.5" fill="#b91c1c"/>
+<rect x="788.0" y="314.0" width="314.0" height="56.0" rx="7.0" fill="#fee2e2" stroke="#b91c1c" stroke-width="1.35"/>
+<text x="945.0" y="341.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#7f1d1d">Latched directly — bypasses Guidance &amp; SD</text>
+<text x="945.0" y="356.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="480" fill="#7f1d1d">Both Fast &amp; Supervisor read the flag with zero locks</text>
+<rect x="800.0" y="305.5" width="52.0" height="17.0" rx="8.5" fill="#b91c1c"/>
+<text x="826.0" y="317.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#ffffff">STEP 2</text>
+<path d="M 945.0 370.0 L 945.0 398.2" fill="none" stroke="#b91c1c" stroke-width="1.75" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="945.0,404.0 941.0,395.5 949.0,395.5" fill="#b91c1c"/>
+<rect x="788.0" y="404.0" width="314.0" height="62.0" rx="7.0" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<text x="945.0" y="434.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.6" font-weight="700" fill="#7f1d1d">Fast Gate triggers defined fallback behavior</text>
+<text x="945.0" y="449.6" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.4" font-weight="480" fill="#7f1d1d">Checked every 2.5 ms · Supervisor shifts to Landing</text>
+<rect x="800.0" y="395.5" width="52.0" height="17.0" rx="8.5" fill="#b91c1c"/>
+<text x="826.0" y="407.2" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.0" font-weight="700" fill="#ffffff">STEP 3</text>
+<rect x="784.0" y="484.0" width="322.0" height="62.0" rx="7.0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.35"/>
+<text x="945.0" y="503.9" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.1" font-weight="700" fill="#0f172a">Result: Fast emergency abort &amp; fallback</text>
+<text x="945.0" y="518.4" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="480" fill="#475569">4.45 ms analytical target path (&lt; 15 ms limit).</text>
+<text x="945.0" y="532.9" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="9.2" font-weight="480" fill="#475569">Stays latched until disarmed on ground &amp; manually cleared.</text>
+</svg>

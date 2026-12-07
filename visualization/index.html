@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Micro-UAV Autonomy Studio — Interactive SIL &amp; Architecture Workbench</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+
+    <!-- Top Application Bar -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/>
+            <circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="18" r="2.5"/>
+            <path d="M8 8l8 8M16 8l-8 8"/>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <span class="brand-name">Micro-UAV Autonomy Studio</span>
+          <span class="brand-meta">STM32H753 · C++17 Host SIL</span>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <div class="field-inline">
+          <label for="scenarioSelect">Scenario</label>
+          <select id="scenarioSelect" class="ctrl-select" aria-label="Primary scenario">
+            <option value="nominal_warehouse">Nominal Warehouse</option>
+            <option value="unexpected_pillar" selected>Unexpected Pillar</option>
+            <option value="flow_dropout">Optical Flow Dropout</option>
+            <option value="magnetic_and_pallet">Magnetic Anomaly &amp; Pallet</option>
+            <option value="sensor_fault_burst">Multi-Sensor Fault Burst</option>
+            <option value="sd_stall_abort">SD Stall + Urgent Abort</option>
+            <option value="estimator_reset">Mid-Flight Estimator Reset</option>
+          </select>
+        </div>
+
+        <div class="field-inline">
+          <label for="compareSelect">Compare</label>
+          <select id="compareSelect" class="ctrl-select ctrl-select-subtle" aria-label="Comparison overlay scenario">
+            <option value="">None (single run)</option>
+            <option value="nominal_warehouse">vs. Nominal Warehouse</option>
+            <option value="unexpected_pillar">vs. Unexpected Pillar</option>
+            <option value="flow_dropout">vs. Optical Flow Dropout</option>
+            <option value="magnetic_and_pallet">vs. Magnetic &amp; Pallet</option>
+            <option value="sensor_fault_burst">vs. Fault Burst</option>
+            <option value="sd_stall_abort">vs. SD Stall + Abort</option>
+            <option value="estimator_reset">vs. Estimator Reset</option>
+          </select>
+        </div>
+
+        <button id="btnRunSim" class="btn btn-primary" title="Run C++17 simulation with current scenario & Fault Lab settings">
+          Run Simulation
+        </button>
+        <span id="runBadge" class="run-badge" hidden>Custom Faults</span>
+      </div>
+
+      <div class="header-right">
+        <span id="statusText" class="status-text">Ready</span>
+        <button id="btnTogglePanel" class="btn btn-ghost" title="Expand or collapse side inspector drawer">Hide Panel</button>
+        <button id="btnTheme" class="btn btn-ghost" title="Switch Light / Dark theme" aria-label="Toggle theme">Dark</button>
+      </div>
+    </header>
+
+    <!-- Main Body: Slim Left Navigation Rail + Active Workspace -->
+    <div class="app-body">
+      <nav class="side-rail" aria-label="Workspaces">
+        <button class="rail-item active" data-workspace="arena">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="18" height="16" rx="2"/>
+            <path d="M7 15c2-5 5-5 7-2s3 1 4-4"/>
+            <circle cx="15" cy="9" r="1.6" fill="currentColor"/>
+          </svg>
+          <span>Flight Arena</span>
+        </button>
+        <button class="rail-item" data-workspace="plotter">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M3 19h18M5 15l4-5 4 3 6-8"/>
+            <path d="M5 10l4 2 4-4 6 3" stroke-dasharray="2.5 2.5"/>
+          </svg>
+          <span>Signal Plotter</span>
+        </button>
+        <button class="rail-item" data-workspace="architecture">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="4" width="7" height="5" rx="1.2"/>
+            <rect x="14" y="4" width="7" height="5" rx="1.2"/>
+            <rect x="3" y="15" width="7" height="5" rx="1.2"/>
+            <rect x="14" y="15" width="7" height="5" rx="1.2"/>
+            <path d="M10 6.5h4M6.5 9v6M17.5 9v6M10 17.5h4"/>
+          </svg>
+          <span>Architecture</span>
+        </button>
+        <button class="rail-item" data-workspace="timing">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 6h7M4 12h14M4 18h10"/>
+            <path d="M14 6h6M20 12h1M17 18h3" stroke-opacity="0.45"/>
+          </svg>
+          <span>RTOS &amp; Budget</span>
+        </button>
+
+        <div class="rail-spacer"></div>
+        <div class="rail-summary" id="railSummary">
+          <div class="rail-stat"><span>Mode</span><strong id="railMode">—</strong></div>
+          <div class="rail-stat"><span>Clear Age</span><strong class="mono" id="railClrAge">—</strong></div>
+          <div class="rail-stat"><span>Pos Err</span><strong class="mono" id="railPosErr">—</strong></div>
+        </div>
+      </nav>
+
+      <!-- ================================================================ -->
+      <!-- WORKSPACE 1: FLIGHT ARENA & MISSION PLANNER                      -->
+      <!-- ================================================================ -->
+      <section class="workspace active" id="ws-arena" data-workspace="arena">
+        <div class="arena-main">
+          <div class="workspace-toolbar">
+            <div class="seg-group" role="group" aria-label="Arena projection">
+              <button class="seg-btn active" data-proj="split">Plan + Side</button>
+              <button class="seg-btn" data-proj="xy">Top-Down (X–Y)</button>
+              <button class="seg-btn" data-proj="xz">Side Elevation (X–Z)</button>
+            </div>
+
+            <div class="toolbar-sep"></div>
+
+            <button id="btnPlanWp" class="btn btn-subtle" title="Click on the map to add mission waypoints, or drag existing waypoints">
+              + Plan Waypoints
+            </button>
+            <button id="btnPlacePillar" class="btn btn-subtle" title="Click anywhere in the aisle to place a custom obstacle pillar">
+              + Place Obstacle
+            </button>
+            <button id="btnFlyMission" class="btn btn-primary" title="Run C++17 simulation with your planned mission & obstacles" hidden>
+              &#9654; Fly Mission
+            </button>
+            <button id="btnResetView" class="btn btn-subtle" title="Reset map zoom, pan, and split ratio">Reset View</button>
+
+            <div class="toolbar-spacer"></div>
+
+            <div class="layer-chips" id="mapLayerChips">
+              <label class="chip"><input type="checkbox" data-layer="truth" checked><span>Truth</span></label>
+              <label class="chip"><input type="checkbox" data-layer="est" checked><span>ESKF</span></label>
+              <label class="chip"><input type="checkbox" data-layer="route" checked><span>Route</span></label>
+              <label class="chip"><input type="checkbox" data-layer="radar" checked><span>Clearance</span></label>
+              <label class="chip"><input type="checkbox" data-layer="mag" checked><span>Mag Zone</span></label>
+              <label class="chip"><input type="checkbox" data-layer="events" checked><span>Events</span></label>
+            </div>
+          </div>
+
+          <div class="arena-canvas-wrap" id="arenaCanvasWrap">
+            <canvas id="arenaCanvas"></canvas>
+            <div class="canvas-hud-tl" id="arenaHint">Scroll to zoom · Drag to pan · Drag divider in split view · Click trajectory to jump time</div>
+            <div class="canvas-hud-bl mono" id="arenaHoverReadout">x: — · y: —</div>
+          </div>
+        </div>
+
+        <div class="v-resizer" data-resize="arena-drawer" title="Drag to resize panel"></div>
+
+        <!-- Right Drawer: Mission | Live State | Fault Lab | Events -->
+        <aside class="inspector-drawer" id="arenaDrawer">
+          <div class="drawer-tabs drawer-tabs-4">
+            <button class="dtab active" data-dtab="telemetry">Live</button>
+            <button class="dtab" data-dtab="mission">Mission</button>
+            <button class="dtab" data-dtab="lab">Faults</button>
+            <button class="dtab" data-dtab="events">Events <span class="count-pill" id="eventBadge">0</span></button>
+          </div>
+
+          <!-- Sub-tab: Interactive Mission & Path Planner -->
+          <div class="drawer-pane" id="dpane-mission">
+            <p class="drawer-intro">
+              Click <strong>+ Plan Waypoints</strong> and click on the map to plot a custom path, drag waypoints to adjust, or pick a template below.
+            </p>
+
+            <div class="section-block">
+              <div class="section-label">Quick Mission Templates</div>
+              <div class="tpl-grid">
+                <button class="btn btn-subtle" data-tpl="current">Edit Active Route</button>
+                <button class="btn btn-subtle" data-tpl="slalom">Slalom + Pillars</button>
+                <button class="btn btn-subtle" data-tpl="perimeter">Rack Perimeter</button>
+                <button class="btn btn-subtle" data-tpl="highlow">Altitude Profile</button>
+              </div>
+            </div>
+
+            <div class="lab-card">
+              <div class="lab-row">
+                <label>Duration (s) <input type="number" id="missionDuration" value="24" step="2" min="8" max="60"></label>
+                <label>Default Alt (m) <input type="number" id="missionDefaultAlt" value="1.6" step="0.1" min="0.8" max="3.4"></label>
+              </div>
+              <div class="mission-meta mono" id="missionMeta">No custom route (using scenario preset)</div>
+            </div>
+
+            <div class="section-block">
+              <div class="wp-hdr">
+                <span class="section-label">Waypoints (<span id="wpCountLbl">0</span>/16)</span>
+                <div class="wp-hdr-btns">
+                  <button id="btnAddWpRow" class="icon-btn" title="Add waypoint manually">+ Add</button>
+                  <button id="btnClearWps" class="icon-btn" title="Clear custom waypoints">Clear</button>
+                </div>
+              </div>
+              <div class="wp-list" id="missionWpList"></div>
+            </div>
+
+            <div class="section-block">
+              <div class="wp-hdr">
+                <span class="section-label">Custom Obstacles (<span id="pillarCountLbl">0</span>/6)</span>
+                <button id="btnClearPillars" class="icon-btn" title="Remove all custom obstacles">Clear</button>
+              </div>
+              <div class="pillar-list" id="missionPillarList"></div>
+            </div>
+
+            <div class="lab-actions">
+              <button id="btnMissionFly" class="btn btn-primary">&#9654; Fly Mission (Run C++17)</button>
+              <button id="btnMissionReset" class="btn btn-subtle">Use Preset</button>
+            </div>
+          </div>
+
+          <!-- Sub-tab: Live State -->
+          <div class="drawer-pane active" id="dpane-telemetry">
+            <div class="section-block">
+              <div class="section-label">Flight Authority &amp; Mode</div>
+              <div class="mode-card" id="modeCard">
+                <div class="mode-card-main">
+                  <span class="mode-dot" id="modeDot"></span>
+                  <strong id="liveMode">—</strong>
+                </div>
+                <div class="mode-card-sub mono" id="liveEpochs">mode_epoch — · reset_epoch —</div>
+              </div>
+              <div class="cap-row" id="liveCaps"></div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-label">Kinematics &amp; Estimation Error</div>
+              <dl class="kv-grid mono" id="liveKinematics"></dl>
+            </div>
+
+            <div class="section-block">
+              <div class="section-label">Avoidance &amp; Actuator Gate</div>
+              <dl class="kv-grid mono" id="liveAvoidCtrl"></dl>
+              <div class="motors-mini" id="liveMotors">
+                <div class="m-bar"><div class="m-track"><div class="m-hover"></div><div class="m-fill" id="mf0"></div></div><span class="mono" id="mv0">0%</span><small>FR</small></div>
+                <div class="m-bar"><div class="m-track"><div class="m-hover"></div><div class="m-fill" id="mf1"></div></div><span class="mono" id="mv1">0%</span><small>RL</small></div>
+                <div class="m-bar"><div class="m-track"><div class="m-hover"></div><div class="m-fill" id="mf2"></div></div><span class="mono" id="mv2">0%</span><small>FL</small></div>
+                <div class="m-bar"><div class="m-track"><div class="m-hover"></div><div class="m-fill" id="mf3"></div></div><span class="mono" id="mv3">0%</span><small>RR</small></div>
+              </div>
+            </div>
+
+            <div class="section-block">
+              <div class="section-label">Run Summary</div>
+              <div class="summary-chips" id="runSummaryChips"></div>
+            </div>
+          </div>
+
+          <!-- Sub-tab: Interactive Fault & Obstacle Lab -->
+          <div class="drawer-pane" id="dpane-lab">
+            <p class="drawer-intro">
+              Inject custom obstacles or sensor/system faults on top of the selected scenario and run the live C++17 flight stack.
+            </p>
+
+            <div class="lab-card">
+              <label class="lab-toggle"><input type="checkbox" id="labPillarOn"><strong>Custom Obstacle Pillar (0.6×0.6 m)</strong></label>
+              <div class="lab-row">
+                <label>X (m) <input type="number" id="labPillarX" value="5.0" step="0.2" min="0.8" max="10.2"></label>
+                <label>Y (m) <input type="number" id="labPillarY" value="0.0" step="0.1" min="-2.4" max="2.4"></label>
+              </div>
+              <label class="lab-subcheck"><input type="checkbox" id="labNoDefaultPillar"> Remove scenario's built-in pillar</label>
+            </div>
+
+            <div class="lab-card">
+              <label class="lab-toggle"><input type="checkbox" id="labFlowOn"><strong>Optical Flow Dropout</strong></label>
+              <div class="lab-row">
+                <label>Start (s) <input type="number" id="labFlowS" value="6.0" step="0.5" min="0.5" max="20"></label>
+                <label>End (s) <input type="number" id="labFlowE" value="10.0" step="0.5" min="1.0" max="22"></label>
+              </div>
+            </div>
+
+            <div class="lab-card">
+              <label class="lab-toggle"><input type="checkbox" id="labBaroOn"><strong>Barometer Pressure Spike</strong></label>
+              <div class="lab-row lab-row-3">
+                <label>Start <input type="number" id="labBaroS" value="4.0" step="0.5" min="0.5" max="20"></label>
+                <label>End <input type="number" id="labBaroE" value="5.5" step="0.5" min="1.0" max="22"></label>
+                <label>+m <input type="number" id="labBaroM" value="12" step="1" min="-25" max="25"></label>
+              </div>
+            </div>
+
+            <div class="lab-card">
+              <label class="lab-toggle"><input type="checkbox" id="labSdOn"><strong>SD Card Storage Stall</strong></label>
+              <div class="lab-row">
+                <label>Start (s) <input type="number" id="labSdS" value="5.0" step="0.5" min="0.5" max="20"></label>
+                <label>Dur (s) <input type="number" id="labSdD" value="0.8" step="0.1" min="0.1" max="3.0"></label>
+              </div>
+            </div>
+
+            <div class="lab-card">
+              <label class="lab-toggle"><input type="checkbox" id="labAbortOn"><strong>Urgent Operator Abort Latch</strong></label>
+              <div class="lab-row">
+                <label>Trigger at (s) <input type="number" id="labAbortT" value="7.5" step="0.5" min="0.5" max="20"></label>
+              </div>
+            </div>
+
+            <div class="lab-card">
+              <label class="lab-toggle"><input type="checkbox" id="labResetOn"><strong>Mid-Flight Estimator Reset</strong></label>
+              <div class="lab-row">
+                <label>Reset at (s) <input type="number" id="labResetT" value="5.0" step="0.5" min="1.0" max="20"></label>
+              </div>
+            </div>
+
+            <div class="lab-card">
+              <label class="lab-toggle"><input type="checkbox" id="labSeedOn"><strong>Custom PRNG Seed</strong></label>
+              <div class="lab-row">
+                <label>Seed <input type="number" id="labSeedVal" value="777" step="1" min="1" max="999999"></label>
+              </div>
+            </div>
+
+            <div class="lab-actions">
+              <button id="btnLabApply" class="btn btn-primary">Apply &amp; Run C++</button>
+              <button id="btnLabReset" class="btn btn-subtle">Clear Overrides</button>
+            </div>
+          </div>
+
+          <!-- Sub-tab: Chronological Events -->
+          <div class="drawer-pane" id="dpane-events">
+            <div class="event-filter-row" id="eventFilterRow">
+              <button class="ef-btn active" data-ef="ALL">All</button>
+              <button class="ef-btn" data-ef="MODE">Mode</button>
+              <button class="ef-btn" data-ef="AVOIDANCE">Avoid</button>
+              <button class="ef-btn" data-ef="FAULT">Faults</button>
+              <button class="ef-btn" data-ef="EST">Est</button>
+            </div>
+            <div class="events-list" id="eventsList"></div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- WORKSPACE 2: INTERACTIVE SIGNAL PLOTTER (PlotJuggler Style)      -->
+      <!-- ================================================================ -->
+      <section class="workspace" id="ws-plotter" data-workspace="plotter">
+        <aside class="signal-browser">
+          <div class="browser-head">
+            <strong>Signals</strong>
+            <span class="browser-sub" id="activePlotLabel">Adding to Plot 1</span>
+          </div>
+          <input type="search" id="signalSearch" class="search-input" placeholder="Filter 35+ signals..." aria-label="Search signals">
+          <div class="signal-tree" id="signalTree"></div>
+        </aside>
+
+        <div class="v-resizer" data-resize="plotter-browser" title="Drag to resize signal browser"></div>
+
+        <div class="plotter-main">
+          <div class="workspace-toolbar">
+            <span class="tb-label">Presets</span>
+            <div class="preset-row" id="plotPresets">
+              <button class="preset-btn active" data-preset="eskf">ESKF Accuracy</button>
+              <button class="preset-btn" data-preset="pallet">Pallet &amp; Altitude</button>
+              <button class="preset-btn" data-preset="mag">Magnetic Gate</button>
+              <button class="preset-btn" data-preset="avoid">Obstacle Detour</button>
+              <button class="preset-btn" data-preset="motors">Motors &amp; Gate</button>
+              <button class="preset-btn" data-preset="ipc">IPC &amp; Storage</button>
+            </div>
+
+            <div class="toolbar-spacer"></div>
+
+            <button id="btnAddPlot" class="btn btn-subtle">+ Add Plot</button>
+            <button id="btnResetZoom" class="btn btn-subtle">Reset Zoom</button>
+            <button id="btnExportCsv" class="btn btn-subtle">Export CSV</button>
+          </div>
+
+          <div class="plotter-grid" id="plotterGrid"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- WORKSPACE 3: LIVE ARCHITECTURE & IPC EXPLORER                    -->
+      <!-- ================================================================ -->
+      <section class="workspace" id="ws-architecture" data-workspace="architecture">
+        <div class="arch-main">
+          <div class="workspace-toolbar">
+            <span class="tb-label">STM32H753 Live Flight Architecture</span>
+            <span class="tb-hint">Click any subsystem or IPC channel to inspect its real-time contract &amp; telemetry</span>
+            <div class="toolbar-spacer"></div>
+            <div class="arch-legend">
+              <span class="al-item"><i class="sw-line" style="background:#334155"></i>Direct</span>
+              <span class="al-item"><i class="sw-line" style="background:#2563eb"></i>StaticFifo</span>
+              <span class="al-item"><i class="sw-line" style="background:#7c3aed"></i>Seqlock</span>
+              <span class="al-item"><i class="sw-line" style="background:#15803d"></i>DoubleBuf</span>
+              <span class="al-item"><i class="sw-line" style="background:#dc2626"></i>AbortLatch</span>
+              <span class="al-item"><i class="sw-line" style="background:#b45309"></i>Log Rings</span>
+            </div>
+          </div>
+
+          <div class="arch-stage">
+            <svg id="liveArchSvg" viewBox="0 0 1120 560" role="img" aria-label="Live interactive STM32H753 autonomy architecture schematic">
+              <!-- Populated with RTOS task containers, orthogonal IPC channels, and live telemetry by app.js -->
+            </svg>
+          </div>
+
+          <!-- Live Reference Validity Chain & 6-Check Fail-Fast Gate -->
+          <div class="gate-strip-wrap">
+            <div class="gate-panel">
+              <div class="section-label">Reference Validity &amp; Authority Propagation (Current Frame)</div>
+              <div class="ref-chain" id="refChain"></div>
+            </div>
+            <div class="gate-panel">
+              <div class="section-label">Final Actuator Safety Gate — 6 Fail-Fast Checks (400 Hz)</div>
+              <div class="gate-checks" id="liveGateChecks"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="v-resizer" data-resize="arch-drawer" title="Drag to resize panel"></div>
+
+        <aside class="inspector-drawer arch-inspector" id="archDrawer">
+          <div class="drawer-head">
+            <strong id="archInspTitle">Flight Stabilization &amp; Gate</strong>
+            <span id="archInspSub" class="mono">Fast Task · 400 Hz · DTCM</span>
+          </div>
+          <div class="arch-insp-body" id="archInspBody"></div>
+          <div class="section-block">
+            <div class="section-label">Active IPC Channels (Click to Inspect)</div>
+            <div class="ipc-mini-list" id="ipcMiniList"></div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- WORKSPACE 4: RTOS TIMING, MEMORY & VERIFICATION MATRIX           -->
+      <!-- ================================================================ -->
+      <section class="workspace" id="ws-timing" data-workspace="timing">
+        <div class="timing-scroll">
+          <div class="card-block">
+            <div class="card-head">
+              <div>
+                <h3>Virtual RTOS Execution Trace (Phased Fixed-Priority Schedule)</h3>
+                <span class="card-sub">Drag horizontally to zoom · Double-click to reset · Recorded directly from C++ VirtualScheduler</span>
+              </div>
+              <div class="card-actions">
+                <button id="btnGanttReset" class="btn btn-subtle">Full 100 ms Window</button>
+                <button id="btnGantt20" class="btn btn-subtle">Zoom 0–20 ms Wave</button>
+              </div>
+            </div>
+            <div class="gantt-wrap">
+              <canvas id="ganttCanvas"></canvas>
+            </div>
+            <div class="table-wrap">
+              <table class="clean-table" id="taskMetricsTable">
+                <thead>
+                  <tr>
+                    <th>Task</th>
+                    <th>Rate</th>
+                    <th>Phase</th>
+                    <th>Budget</th>
+                    <th>Sim Max Resp</th>
+                    <th>Executions</th>
+                    <th>Host Mean</th>
+                    <th>Misses</th>
+                  </tr>
+                </thead>
+                <tbody id="taskMetricsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="timing-two-col">
+            <div class="card-block">
+              <div class="card-head">
+                <div>
+                  <h3>STM32H753 Memory &amp; CPU Budget</h3>
+                  <span class="card-sub">Allocated RAM 676 / 1,024 KiB · Flash 1,502 / 2,048 KiB · CPU 51.25%</span>
+                </div>
+              </div>
+              <div class="budget-bars" id="memoryBudgetBars"></div>
+            </div>
+
+            <div class="card-block">
+              <div class="card-head">
+                <div>
+                  <h3>Multi-Scenario Verification Matrix</h3>
+                  <span class="card-sub">Run all 7 C++17 host SIL scenarios and click any row to inspect</span>
+                </div>
+                <button id="btnRunAll" class="btn btn-primary">Run All 7 Scenarios</button>
+              </div>
+              <div class="table-wrap">
+                <table class="clean-table" id="matrixTable">
+                  <thead>
+                    <tr>
+                      <th>Scenario</th>
+                      <th>Final Mode</th>
+                      <th>Collision</th>
+                      <th>Min Clr</th>
+                      <th>Max Age</th>
+                      <th>Detours</th>
+                      <th>Mag Rej</th>
+                      <th>Drops</th>
+                    </tr>
+                  </thead>
+                  <tbody id="matrixBody">
+                    <tr><td colspan="8" class="empty-cell">Click "Run All 7 Scenarios" to benchmark every test case live.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Unified Bottom Playback Transport Dock -->
+    <footer class="transport-dock">
+      <div class="transport-btns">
+        <button id="btnPlay" class="btn btn-play" title="Play / Pause (Space)">&#9654; Play</button>
+        <button id="btnBack" class="btn btn-subtle" title="Step back 1 frame (Left Arrow)">&minus;1</button>
+        <button id="btnFwd" class="btn btn-subtle" title="Step forward 1 frame (Right Arrow)">+1</button>
+        <button id="btnRestart" class="btn btn-subtle" title="Jump to t = 0">&#8634;</button>
+        <select id="speedSelect" class="ctrl-select ctrl-select-sm" aria-label="Playback speed">
+          <option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+          <option value="2">2×</option>
+          <option value="4">4×</option>
+        </select>
+      </div>
+
+      <div class="transport-timeline">
+        <span id="timeNow" class="mono time-code">0.00 s</span>
+        <div class="scrubber-box">
+          <input id="scrubber" type="range" min="0" max="1" value="0" step="1" aria-label="Timeline scrubber">
+          <div id="scrubberTicks" class="scrubber-ticks"></div>
+        </div>
+        <span id="timeTotal" class="mono time-code dim">0.00 s</span>
+      </div>
+
+      <div class="transport-meta mono">
+        <span id="dockFrame">F 0/0</span>
+        <span class="sep">·</span>
+        <span id="dockZoom">Window: Full</span>
+      </div>
+    </footer>
+
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

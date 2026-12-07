@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 556" width="1040" height="556" role="img" aria-label="Single-core preemptive execution trace of seven phased RTOS tasks over 20 ms">
+<title>Single-Core Preemptive Execution Trace Over 20 ms</title>
+<defs><marker id="arr-ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.8" markerHeight="6.8" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#15803d"/></marker></defs>
+<rect width="1040" height="556" fill="#ffffff"/>
+<text x="520.0" y="22.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14.2" font-weight="700" fill="#102a43">Single-Core Preemptive Execution Trace Over 20 ms</text>
+<text x="520.0" y="40.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="550" fill="#475569">(Tasks ordered highest priority at top to lowest priority at bottom · 2.5 ms grid)</text>
+<rect x="120" y="50" width="800" height="28" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="520.0" y="68.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">▼ Nominal Phase Release  ·  Solid Bar = Nominal Single-Core Execution (C)  ·  Dashed Tail = Worst-Case R+J (10.85 ms Wave)</text>
+<rect x="190.0" y="88" width="434.0" height="380.0" fill="#ecfdf5" fill-opacity="0.62"/>
+<text x="407.0" y="106.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.0" font-weight="700" fill="#14532d">Single Phased Obstacle-to-Output Wave (0.00 → 10.85 ms)</text>
+<line x1="624.0" y1="88" x2="624.0" y2="468.0" stroke="#15803d" stroke-width="1.4" stroke-dasharray="5,3.5"/>
+<rect x="643.1" y="93.5" width="157.8" height="20.9" rx="10.5" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<text x="722.0" y="107.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="650" fill="#14532d">10.85 ms worst-case R+J</text>
+<line x1="624.0" y1="104.0" x2="643.1" y2="104.0" stroke="#15803d" stroke-width="1.2"/>
+<line x1="190.0" y1="122.0" x2="190.0" y2="468.0" stroke="#94a3b8" stroke-width="1.05"/>
+<text x="190.0" y="486.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">0 ms</text>
+<line x1="290.0" y1="122.0" x2="290.0" y2="468.0" stroke="#cbd5e1" stroke-width="1.15" stroke-dasharray="4,3"/>
+<text x="290.0" y="486.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#64748b">2.5 ms</text>
+<line x1="390.0" y1="122.0" x2="390.0" y2="468.0" stroke="#94a3b8" stroke-width="1.05"/>
+<text x="390.0" y="486.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">5 ms</text>
+<line x1="490.0" y1="122.0" x2="490.0" y2="468.0" stroke="#cbd5e1" stroke-width="1.15" stroke-dasharray="4,3"/>
+<text x="490.0" y="486.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#64748b">7.5 ms</text>
+<line x1="590.0" y1="122.0" x2="590.0" y2="468.0" stroke="#94a3b8" stroke-width="1.05"/>
+<text x="590.0" y="486.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">10 ms</text>
+<line x1="690.0" y1="122.0" x2="690.0" y2="468.0" stroke="#cbd5e1" stroke-width="1.15" stroke-dasharray="4,3"/>
+<text x="690.0" y="486.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#64748b">12.5 ms</text>
+<line x1="790.0" y1="122.0" x2="790.0" y2="468.0" stroke="#94a3b8" stroke-width="1.05"/>
+<text x="790.0" y="486.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">15 ms</text>
+<line x1="890.0" y1="122.0" x2="890.0" y2="468.0" stroke="#cbd5e1" stroke-width="1.15" stroke-dasharray="4,3"/>
+<text x="890.0" y="486.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="500" fill="#64748b">17.5 ms</text>
+<line x1="990.0" y1="122.0" x2="990.0" y2="468.0" stroke="#94a3b8" stroke-width="1.05"/>
+<text x="990.0" y="486.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.8" font-weight="600" fill="#334155">20 ms</text>
+<text x="18.0" y="144.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700" fill="#102a43">Fast</text>
+<text x="18.0" y="159.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="500" fill="#64748b">400 Hz · +0.0 ms · C=0.65</text>
+<line x1="190.0" y1="150.0" x2="990.0" y2="150.0" stroke="#e2e8f0" stroke-width="1.0"/>
+<polygon points="185.8,129.0 194.2,129.0 190.0,136.0" fill="#b91c1c"/>
+<rect data-exec-bar="true" data-task="Fast" data-t0="0.00" data-t1="0.65" x="190.0" y="138.0" width="26.0" height="24.0" rx="3.5" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<polygon points="285.8,129.0 294.2,129.0 290.0,136.0" fill="#b91c1c"/>
+<rect data-exec-bar="true" data-task="Fast" data-t0="2.50" data-t1="3.15" x="290.0" y="138.0" width="26.0" height="24.0" rx="3.5" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<polygon points="385.8,129.0 394.2,129.0 390.0,136.0" fill="#b91c1c"/>
+<rect data-exec-bar="true" data-task="Fast" data-t0="5.00" data-t1="5.65" x="390.0" y="138.0" width="26.0" height="24.0" rx="3.5" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<polygon points="485.8,129.0 494.2,129.0 490.0,136.0" fill="#b91c1c"/>
+<rect data-exec-bar="true" data-task="Fast" data-t0="7.50" data-t1="8.15" x="490.0" y="138.0" width="26.0" height="24.0" rx="3.5" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<polygon points="585.8,129.0 594.2,129.0 590.0,136.0" fill="#b91c1c"/>
+<rect data-exec-bar="true" data-task="Fast" data-t0="10.00" data-t1="10.65" x="590.0" y="138.0" width="26.0" height="24.0" rx="3.5" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<polygon points="685.8,129.0 694.2,129.0 690.0,136.0" fill="#b91c1c"/>
+<rect data-exec-bar="true" data-task="Fast" data-t0="12.50" data-t1="13.15" x="690.0" y="138.0" width="26.0" height="24.0" rx="3.5" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<polygon points="785.8,129.0 794.2,129.0 790.0,136.0" fill="#b91c1c"/>
+<rect data-exec-bar="true" data-task="Fast" data-t0="15.00" data-t1="15.65" x="790.0" y="138.0" width="26.0" height="24.0" rx="3.5" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<polygon points="885.8,129.0 894.2,129.0 890.0,136.0" fill="#b91c1c"/>
+<rect data-exec-bar="true" data-task="Fast" data-t0="17.50" data-t1="18.15" x="890.0" y="138.0" width="26.0" height="24.0" rx="3.5" fill="#fdf2f2" stroke="#b91c1c" stroke-width="1.35"/>
+<rect data-tail="true" x="616.0" y="138.0" width="8.0" height="24.0" rx="2.5" fill="#ecfdf5" stroke="#15803d" stroke-width="1.35" stroke-dasharray="3,2"/>
+<text x="18.0" y="192.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700" fill="#102a43">Sensor</text>
+<text x="18.0" y="207.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="500" fill="#64748b">100 Hz · +0.0 ms · C=0.35</text>
+<line x1="190.0" y1="198.0" x2="990.0" y2="198.0" stroke="#e2e8f0" stroke-width="1.0"/>
+<polygon points="185.8,177.0 194.2,177.0 190.0,184.0" fill="#0369a1"/>
+<line x1="190.0" y1="198.0" x2="216.0" y2="198.0" stroke="#0369a1" stroke-width="1.3" stroke-dasharray="2.5,2.5" stroke-opacity="0.75"/>
+<rect data-exec-bar="true" data-task="Sensor" data-t0="0.65" data-t1="1.00" x="216.0" y="186.0" width="14.0" height="24.0" rx="3.5" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.35"/>
+<polygon points="585.8,177.0 594.2,177.0 590.0,184.0" fill="#0369a1"/>
+<line x1="590.0" y1="198.0" x2="616.0" y2="198.0" stroke="#0369a1" stroke-width="1.3" stroke-dasharray="2.5,2.5" stroke-opacity="0.75"/>
+<rect data-exec-bar="true" data-task="Sensor" data-t0="10.65" data-t1="11.00" x="616.0" y="186.0" width="14.0" height="24.0" rx="3.5" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.35"/>
+<text x="18.0" y="240.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700" fill="#102a43">Guidance</text>
+<text x="18.0" y="255.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="500" fill="#64748b">50 Hz · +7.5 ms · C=0.45</text>
+<line x1="190.0" y1="246.0" x2="990.0" y2="246.0" stroke="#e2e8f0" stroke-width="1.0"/>
+<polygon points="485.8,225.0 494.2,225.0 490.0,232.0" fill="#6d28d9"/>
+<line x1="490.0" y1="246.0" x2="516.0" y2="246.0" stroke="#6d28d9" stroke-width="1.3" stroke-dasharray="2.5,2.5" stroke-opacity="0.75"/>
+<rect data-exec-bar="true" data-task="Guidance" data-t0="8.15" data-t1="8.60" x="516.0" y="234.0" width="18.0" height="24.0" rx="3.5" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.35"/>
+<text x="18.0" y="288.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700" fill="#102a43">Avoidance</text>
+<text x="18.0" y="303.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="500" fill="#64748b">25 Hz · +2.5 ms · C=0.90</text>
+<line x1="190.0" y1="294.0" x2="990.0" y2="294.0" stroke="#e2e8f0" stroke-width="1.0"/>
+<polygon points="285.8,273.0 294.2,273.0 290.0,280.0" fill="#0f766e"/>
+<line x1="290.0" y1="294.0" x2="316.0" y2="294.0" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="2.5,2.5" stroke-opacity="0.75"/>
+<rect data-exec-bar="true" data-task="Avoidance" data-t0="3.15" data-t1="4.05" x="316.0" y="282.0" width="36.0" height="24.0" rx="3.5" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.35"/>
+<text x="18.0" y="336.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700" fill="#102a43">Mission</text>
+<text x="18.0" y="351.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="500" fill="#64748b">10 Hz · +10.0 ms · C=0.25</text>
+<line x1="190.0" y1="342.0" x2="990.0" y2="342.0" stroke="#e2e8f0" stroke-width="1.0"/>
+<polygon points="585.8,321.0 594.2,321.0 590.0,328.0" fill="#475569"/>
+<line x1="590.0" y1="342.0" x2="630.0" y2="342.0" stroke="#475569" stroke-width="1.3" stroke-dasharray="2.5,2.5" stroke-opacity="0.75"/>
+<rect data-exec-bar="true" data-task="Mission" data-t0="11.00" data-t1="11.25" x="630.0" y="330.0" width="10.0" height="24.0" rx="3.5" fill="#f1f5f9" stroke="#475569" stroke-width="1.35"/>
+<text x="18.0" y="384.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700" fill="#102a43">Telemetry</text>
+<text x="18.0" y="399.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="500" fill="#64748b">100 Hz · +5.0 ms · C=0.30</text>
+<line x1="190.0" y1="390.0" x2="990.0" y2="390.0" stroke="#e2e8f0" stroke-width="1.0"/>
+<polygon points="385.8,369.0 394.2,369.0 390.0,376.0" fill="#b45309"/>
+<line x1="390.0" y1="390.0" x2="416.0" y2="390.0" stroke="#b45309" stroke-width="1.3" stroke-dasharray="2.5,2.5" stroke-opacity="0.75"/>
+<rect data-exec-bar="true" data-task="Telemetry" data-t0="5.65" data-t1="5.95" x="416.0" y="378.0" width="12.0" height="24.0" rx="3.5" fill="#fef3c7" stroke="#b45309" stroke-width="1.35"/>
+<polygon points="785.8,369.0 794.2,369.0 790.0,376.0" fill="#b45309"/>
+<line x1="790.0" y1="390.0" x2="816.0" y2="390.0" stroke="#b45309" stroke-width="1.3" stroke-dasharray="2.5,2.5" stroke-opacity="0.75"/>
+<rect data-exec-bar="true" data-task="Telemetry" data-t0="15.65" data-t1="15.95" x="816.0" y="378.0" width="12.0" height="24.0" rx="3.5" fill="#fef3c7" stroke="#b45309" stroke-width="1.35"/>
+<text x="18.0" y="432.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.2" font-weight="700" fill="#102a43">Storage</text>
+<text x="18.0" y="447.0" text-anchor="start" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.2" font-weight="500" fill="#64748b">50 Hz · +15.0 ms · C=1.20</text>
+<line x1="190.0" y1="438.0" x2="990.0" y2="438.0" stroke="#e2e8f0" stroke-width="1.0"/>
+<polygon points="785.8,417.0 794.2,417.0 790.0,424.0" fill="#15803d"/>
+<line x1="790.0" y1="438.0" x2="828.0" y2="438.0" stroke="#15803d" stroke-width="1.3" stroke-dasharray="2.5,2.5" stroke-opacity="0.75"/>
+<rect data-exec-bar="true" data-task="Storage" data-t0="15.95" data-t1="17.15" x="828.0" y="426.0" width="48.0" height="24.0" rx="3.5" fill="#dcfce7" stroke="#15803d" stroke-width="1.35"/>
+<path d="M 230.0 198.0 L 327.0 198.0 Q 334.0 198.0 334.0 205.0 L 334.0 275.5" fill="none" stroke="#15803d" stroke-width="1.75" stroke-linecap="round"/>
+<polygon points="334.0,282.0 330.0,273.5 338.0,273.5" fill="#15803d"/>
+<rect x="248.7" y="235.5" width="66.6" height="20.9" rx="10.5" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<text x="282.0" y="249.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="650" fill="#14532d">RangeObs</text>
+<path d="M 352.0 294.0 L 518.0 294.0 Q 525.0 294.0 525.0 287.0 L 525.0 264.5" fill="none" stroke="#15803d" stroke-width="1.75" stroke-linecap="round"/>
+<polygon points="525.0,258.0 529.0,266.5 521.0,266.5" fill="#15803d"/>
+<rect x="402.7" y="264.5" width="66.6" height="20.9" rx="10.5" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<text x="436.0" y="278.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="650" fill="#14532d">LocalRef</text>
+<path d="M 534.0 246.0 L 561.0 246.0 Q 568.0 246.0 568.0 239.0 L 568.0 157.0 Q 568.0 150.0 575.0 150.0 L 583.5 150.0" fill="none" stroke="#15803d" stroke-width="1.75" stroke-linecap="round"/>
+<polygon points="590.0,150.0 581.5,154.0 581.5,146.0" fill="#15803d"/>
+<rect x="452.5" y="187.5" width="103.1" height="20.9" rx="10.5" fill="#ffffff" stroke="#15803d" stroke-width="1.2"/>
+<text x="504.0" y="201.5" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.3" font-weight="650" fill="#14532d">GuidanceBundle</text>
+<rect x="20" y="506" width="1000" height="34" rx="7" fill="#ecfdf5" stroke="#15803d" stroke-width="1.4"/>
+<text x="520.0" y="527.0" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11.6" font-weight="650" fill="#14532d">Total modeled CPU = 51.25% (43.25% tasks + 8.00% ISR) · Zero single-core overlap · Worst-case obstacle-to-output age = 82.85 ms ≤ 100 ms limit</text>
+</svg>
