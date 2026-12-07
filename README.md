@@ -26,7 +26,9 @@ Read the complete 11-chapter **Micro-UAV Autonomy Software Architecture** direct
 
 ## Demo Video
 
-Watch or download the interactive **Micro-UAV Autonomy Studio** walkthrough screencast: **[`demo/autonomy_studio_demo.webm`](demo/autonomy_studio_demo.webm)** (`5.7 MB`).
+![Micro-UAV Autonomy Studio Demo](demo/autonomy_studio_demo.gif)
+
+*Full-resolution 60 s walkthrough video: [`demo/autonomy_studio_demo.webm`](demo/autonomy_studio_demo.webm) (`5.7 MB`).*
 
 ---
 
@@ -52,7 +54,8 @@ Watch or download the interactive **Micro-UAV Autonomy Studio** walkthrough scre
 │   ├── architecture.pdf      # Print-ready A4 vector PDF (53 pages)
 │   └── assets/               # Vector SVGs & resource/RTA chart referenced by architecture.md
 ├── demo/
-│   └── autonomy_studio_demo.webm
+│   ├── autonomy_studio_demo.gif   # Inline README preview animation
+│   └── autonomy_studio_demo.webm  # Full-resolution 60 s walkthrough screencast
 ├── src/                      # Portable hardware-independent C++17 flight core
 │   ├── domain/               # Fixed-size POD messages, config, and validation contracts
 │   ├── ports/                # Abstract HAL ports (IClock, ISensorBus, IActuatorSink, IStorageSink)
